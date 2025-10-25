@@ -1,26 +1,35 @@
 import { Injectable } from '@nestjs/common';
 import { CreateItemDto } from './dto/create-item.dto';
-import { UpdateItemDto } from './dto/update-item.dto';
+import { Item } from './models/item.model';
+import { v4 as uuidv4 } from 'uuid';
 
 @Injectable()
 export class ItemsService {
-  create(createItemDto: CreateItemDto) {
-    return 'This action adds a new item';
+  private readonly items: Item[] = [
+    {
+      id: uuidv4(),
+      name: 'Dummy 1',
+      description: 'first item.',
+      createdAt: new Date(),
+    },
+    {
+      id: uuidv4(),
+      name: 'Dummy 2',
+      createdAt: new Date(),
+    },
+  ];
+
+  create(createItemDto: CreateItemDto): Item {
+    const newItem: Item = {
+      id: uuidv4(),
+      ...createItemDto,
+      createdAt: new Date(),
+    };
+    this.items.push(newItem);
+    return newItem;
   }
 
-  findAll() {
-    return `This action returns all items`;
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} item`;
-  }
-
-  update(id: number, updateItemDto: UpdateItemDto) {
-    return `This action updates a #${id} item`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} item`;
+  findAll(): Item[] {
+    return this.items;
   }
 }
